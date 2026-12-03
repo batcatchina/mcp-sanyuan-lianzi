@@ -1,0 +1,44 @@
+# Smithery configuration for mcp-sanyuan-lianzi
+# https://smithery.ai/docs/concepts/servers
+
+name: "@batcatchina/mcp-sanyuan-lianzi"
+displayName: "三元炼字炉 · 确定性字源 MCP"
+description: "文以载道，一字一重天。只读 MCP，直连三元炼字炉权威字源 API：查字源、字形演变与字理讲解。"
+iconUrl: "https://lianzi.zheng-he.top/favicon.ico"
+
+command:
+  function:
+    type: stdio
+    command: node
+    args:
+      - server.js
+    env:
+      SANYUAN_LIANZI_API_BASE: "{{sanyuanLianziApiBase}}"
+
+configSchema:
+  type: object
+  properties:
+    sanyuanLianziApiBase:
+      type: string
+      title: "炼字炉 API 基址"
+      description: "可选。默认 https://lianzi.zheng-he.top，自托管时可覆盖。"
+      default: "https://lianzi.zheng-he.top"
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      sanyuanLianziApiBase:
+        type: string
+        title: "炼字炉 API 基址"
+        description: "可选。默认 https://lianzi.zheng-he.top，自托管时可覆盖。"
+        default: "https://lianzi.zheng-he.top"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["server.js"],
+      env: config.sanyuanLianziApiBase
+        ? { SANYUAN_LIANZI_API_BASE: config.sanyuanLianziApiBase }
+        : {}
+    })

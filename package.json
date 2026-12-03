@@ -1,0 +1,22 @@
+{
+  "name": "mcp-sanyuan-lianzi",
+  "version": "0.3.0",
+  "description": "Read-only MCP server for the Sanyuan Lianzi authoritative character API.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "mcp-sanyuan-lianzi": "server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "sanyuanLianzi": {
+    "apiContract": "v1",
+    "releaseManifest": "../../release.json"
+  },
+  "license": "MIT"
+}
