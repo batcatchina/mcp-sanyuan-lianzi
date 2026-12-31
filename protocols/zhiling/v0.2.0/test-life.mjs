@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {newWorld,ignite,grow,choose,conserve,examples} from './life.mjs';
+const {root,child,demands}=examples;
+let w=newWorld();await assert.rejects(grow(w),/先点亮/);
+w=ignite(w);const center=JSON.stringify(w.units[root].center);
+assert.equal(w.balances[root],2000);assert.equal(w.externalRevenue,0);assert.equal(conserve(w),true);
+assert.throws(()=>ignite(w),/重复点亮/);
+assert.throws(()=>{w.units[root].center.id="wrong";},TypeError);
+assert.equal(choose(w,[]),null);const waiting=await grow(w,[]);assert.deepEqual(waiting.balances,w.balances);assert.equal(waiting.externalRevenue,0);
+w=await grow(w);assert.equal(w.externalRevenue,19900);assert.equal(w.balances[root],6400);assert.equal(w.balances[child],2000);
+assert.equal(w.childSeed,2000);assert.equal(w.units[root].yin.memories,2);assert.equal(w.units[root].yang.satisfied,1);assert.equal(JSON.stringify(w.units[root].center),center);
+w=await grow(w);assert.equal(w.externalRevenue,24900);assert.equal(w.fulfilled,2);assert.equal(w.balances[child],5500);assert.equal(w.capital,2500);
+assert.equal(w.round,2);assert.equal(conserve(w),true);assert.equal(JSON.stringify(w.units[root].center),center);
+const final=await grow(w,demands);assert.deepEqual(final.balances,w.balances);assert.equal(final.externalRevenue,24900);assert.equal(final.waiting,true);
+console.log('PASS — identity continuity, birth once, support not revenue, no demand no spending, independent two-order growth, bounded child seed, receipt dedup and conservation.');
+console.log(JSON.stringify({externalRevenue:w.externalRevenue,fulfilled:w.fulfilled,root:w.balances[root],child:w.balances[child],total:examples.initialTotal},null,2));
