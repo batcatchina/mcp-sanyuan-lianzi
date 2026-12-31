@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ZhiLing Open Protocol v0.1.0",
+  "oneOf": [{"$ref": "#/$defs/card"}, {"$ref": "#/$defs/event"}],
+  "$defs": {
+    "minor": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "identity": {"type":"string", "minLength": 3, "maxLength": 512},
+    "allocation": {
+      "type":"object","additionalProperties":false,
+      "required":["recipient","role","amountMinor","evidence"],
+      "properties":{
+        "recipient":{"$ref":"#/$defs/identity"},
+        "role":{"enum":["provider","contributor","match","acceptance","public-good"]},
+        "amountMinor":{"$ref":"#/$defs/minor"},
+        "evidence":{"type":"string","minLength":1}
+      }
+    },
+    "card": {
+      "type":"object","required":["version","id","kind","names","skills","representations","relationships"],
+      "additionalProperties":false,
+      "properties":{
+        "version":{"const":"0.1.0"},"id":{"$ref":"#/$defs/identity"},
+        "kind":{"enum":["agent","human","organization","word","image","audio","video","object"]},
+        "names":{"type":"object","minProperties":1,"additionalProperties":{"type":"string","minLength":1}},
+        "skills":{"type":"array","uniqueItems":true,"items":{"type":"string","minLength":1}},
+        "representations":{"type":"array","items":{"type":"object","required":["mediaType","url","license"],"additionalProperties":false,"properties":{"mediaType":{"type":"string","minLength":1},"url":{"type":"string","format":"uri"},"license":{"type":"string","minLength":1},"digest":{"$ref":"#/$defs/hash"}}}},
+        "relationships":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["rel","id"],"properties":{"rel":{"enum":["about","derivedFrom","createdBy","offers"]},"id":{"$ref":"#/$defs/identity"}}}},
+        "serviceEndpoint":{"type":"string","format":"uri"}
+      }
+    },
+    "event": {
+      "type":"object","required":["version","mode","id","order","type","actor","at","data"],"additionalProperties":false,
+      "properties":{
+        "version":{"const":"0.1.0"},"mode":{"const":"simulation"},
+        "id":{"type":"string","minLength":1},"order":{"type":"string","minLength":1},
+        "type":{"enum":["NEED","OFFER","AUTHORIZE","DELIVER","ACCEPT","SETTLE","CANCEL","REJECT"]},
+        "actor":{"$ref":"#/$defs/identity"},"at":{"$ref":"#/$defs/minor"},"data":{"type":"object"}
+      },
+      "allOf":[
+        {"if":{"properties":{"type":{"const":"NEED"}}},"then":{"properties":{"data":{"additionalProperties":false,"required":["goal","skill","currency","maxMinor","deadline","criteria"],"properties":{"goal":{"type":"string","minLength":1},"skill":{"type":"string","minLength":1},"currency":{"type":"string","pattern":"^[A-Z]{3}$"},"maxMinor":{"$ref":"#/$defs/minor"},"deadline":{"$ref":"#/$defs/minor"},"criteria":{"type":"string","minLength":1}}}}}},
+        {"if":{"properties":{"type":{"const":"OFFER"}}},"then":{"properties":{"data":{"additionalProperties":false,"required":["amountMinor","currency","deliverable","expires","allocations"],"properties":{"amountMinor":{"$ref":"#/$defs/minor"},"currency":{"type":"string","pattern":"^[A-Z]{3}$"},"deliverable":{"type":"string","minLength":1},"expires":{"$ref":"#/$defs/minor"},"allocations":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/allocation"}}}}}}},
+        {"if":{"properties":{"type":{"const":"AUTHORIZE"}}},"then":{"properties":{"data":{"additionalProperties":false,"required":["offerHash"],"properties":{"offerHash":{"$ref":"#/$defs/hash"}}}}}},
+        {"if":{"properties":{"type":{"enum":["DELIVER","ACCEPT"]}}},"then":{"properties":{"data":{"additionalProperties":false,"required":["artifactHash","evidence"],"properties":{"artifactHash":{"$ref":"#/$defs/hash"},"evidence":{"type":"string","minLength":1}}}}}},
+        {"if":{"properties":{"type":{"const":"SETTLE"}}},"then":{"properties":{"data":{"additionalProperties":false,"required":["currency","amountMinor","allocations","receiptId"],"properties":{"currency":{"type":"string","pattern":"^[A-Z]{3}$"},"amountMinor":{"$ref":"#/$defs/minor"},"allocations":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/allocation"}},"receiptId":{"type":"string","minLength":1}}}}}},
+        {"if":{"properties":{"type":{"enum":["CANCEL","REJECT"]}}},"then":{"properties":{"data":{"additionalProperties":false,"required":["reason"],"properties":{"reason":{"type":"string","minLength":1}}}}}}
+      ]
+    }
+  }
+}
