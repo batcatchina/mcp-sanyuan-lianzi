@@ -53,6 +53,10 @@
 
 默认指向 `https://lianzi.zheng-he.top`，可用环境变量 `SANYUAN_LIANZI_API_BASE` 覆盖。
 
+## 智灵开放协议（独立草案）
+
+[ZhiLing Open Protocol v0.1.0](protocols/zhiling/v0.1.0/README.md)：面向任意 AI、字、图、声、影和服务的可移植需求、报价、授权、交付、验收、结算记录。独立 MIT 开源，不改变本 MCP 只读接口。附 JSON Schema、离线参考实现与测试；当前只支持模拟结算，未接入真实支付。
+
 ## 许可
 
 MIT
