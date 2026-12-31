@@ -1,0 +1,183 @@
+{
+  "notice": "Synthetic identifiers, actors and settlement event; actual academy links are references only. No real account, transaction or legal assignment.",
+  "cards": [
+    {
+      "version": "0.1.0",
+      "id": "urn:demo:word:zhi",
+      "kind": "word",
+      "names": {
+        "zh-Hans": "智",
+        "en": "Wisdom (illustrative gloss)"
+      },
+      "skills": [],
+      "representations": [
+        {
+          "mediaType": "text/html",
+          "url": "https://lianzi.zheng-he.top/zhi",
+          "license": "Link only; destination's terms apply"
+        }
+      ],
+      "relationships": [
+        {
+          "rel": "about",
+          "id": "urn:demo:concept:judgment"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "id": "urn:demo:academy",
+      "kind": "organization",
+      "names": {
+        "zh-Hans": "可道书院（示例）",
+        "en": "Kedao Academy (example)"
+      },
+      "skills": [
+        "teach.zhi"
+      ],
+      "representations": [
+        {
+          "mediaType": "text/html",
+          "url": "https://lianzi.zheng-he.top/zhi",
+          "license": "Link only; destination's terms apply"
+        }
+      ],
+      "relationships": [
+        {
+          "rel": "offers",
+          "id": "urn:demo:word:zhi"
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "id": "urn:demo:video:zhi-example",
+      "kind": "video",
+      "names": {
+        "zh-Hans": "智主题短剧（示例，非真实发布）"
+      },
+      "skills": [],
+      "representations": [],
+      "relationships": [
+        {
+          "rel": "about",
+          "id": "urn:demo:word:zhi"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "version": "0.1.0",
+      "mode": "simulation",
+      "id": "evt-001",
+      "order": "ord-demo",
+      "type": "NEED",
+      "actor": "urn:demo:learner",
+      "at": 10,
+      "data": {
+        "goal": "学会用可复核证据判断 AI 建议",
+        "skill": "teach.zhi",
+        "currency": "CNY",
+        "maxMinor": 19900,
+        "deadline": 1000,
+        "criteria": "给出教学材料和一道迁移自测题"
+      }
+    },
+    {
+      "version": "0.1.0",
+      "mode": "simulation",
+      "id": "evt-002",
+      "order": "ord-demo",
+      "type": "OFFER",
+      "actor": "urn:demo:academy",
+      "at": 20,
+      "data": {
+        "amountMinor": 19900,
+        "currency": "CNY",
+        "deliverable": "教学材料+迁移自测",
+        "expires": 200,
+        "allocations": [
+          {
+            "recipient": "urn:demo:academy",
+            "role": "provider",
+            "amountMinor": 18900,
+            "evidence": "示例教学交付"
+          },
+          {
+            "recipient": "urn:demo:matcher",
+            "role": "match",
+            "amountMinor": 1000,
+            "evidence": "示例独立需求匹配"
+          }
+        ]
+      }
+    },
+    {
+      "version": "0.1.0",
+      "mode": "simulation",
+      "id": "evt-003",
+      "order": "ord-demo",
+      "type": "AUTHORIZE",
+      "actor": "urn:demo:learner",
+      "at": 30,
+      "data": {
+        "offerHash": "sha256:0c5bf21dcb189686d812d300d9049b9adb5d29d1568a946c41eea547c1df0fb8"
+      }
+    },
+    {
+      "version": "0.1.0",
+      "mode": "simulation",
+      "id": "evt-004",
+      "order": "ord-demo",
+      "type": "DELIVER",
+      "actor": "urn:demo:academy",
+      "at": 40,
+      "data": {
+        "artifactHash": "sha256:60d07b53cdb16b1c5dc1cceccc23d65a6b08d7d529251783d92d70f5bd466b02",
+        "evidence": "synthetic delivery"
+      }
+    },
+    {
+      "version": "0.1.0",
+      "mode": "simulation",
+      "id": "evt-005",
+      "order": "ord-demo",
+      "type": "ACCEPT",
+      "actor": "urn:demo:learner",
+      "at": 50,
+      "data": {
+        "artifactHash": "sha256:60d07b53cdb16b1c5dc1cceccc23d65a6b08d7d529251783d92d70f5bd466b02",
+        "evidence": "synthetic acceptance"
+      }
+    },
+    {
+      "version": "0.1.0",
+      "mode": "simulation",
+      "id": "evt-006",
+      "order": "ord-demo",
+      "type": "SETTLE",
+      "actor": "urn:demo:settlement",
+      "at": 60,
+      "data": {
+        "currency": "CNY",
+        "amountMinor": 19900,
+        "allocations": [
+          {
+            "recipient": "urn:demo:academy",
+            "role": "provider",
+            "amountMinor": 18900,
+            "evidence": "示例教学交付"
+          },
+          {
+            "recipient": "urn:demo:matcher",
+            "role": "match",
+            "amountMinor": 1000,
+            "evidence": "示例独立需求匹配"
+          }
+        ],
+        "receiptId": "sim-receipt-001"
+      }
+    }
+  ]
+}
